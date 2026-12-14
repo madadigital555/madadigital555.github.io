@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بانا بوتيك — عبايات · ملابس · عطور · حي الملقا، الرياض</title>
+<meta name="description" content="بانا بوتيك: متجر للعبايات والملابس والعطور في حي الملقا بالرياض. مواعيد الدوام من ٢ ظهراً إلى ٩ مساءً.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbf6ef">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="بانا بوتيك — عبايات · ملابس · عطور">
+<meta property="og:description" content="متجر للعبايات والملابس والعطور في حي الملقا، الرياض. نموذج تصميم مقترح.">
+<meta property="og:image" content="assets/img/pearl-1.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15.5' fill='%238c1d1d'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='17' fill='%23d9b062'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Reem+Kufi:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="seal" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="59" fill="#8c1d1d"/>
+      <circle cx="60" cy="60" r="53" fill="none" stroke="#d9b062" stroke-opacity=".35" stroke-width=".8"/>
+      <g fill="#d9b062" font-family="Cinzel, Georgia, serif" direction="ltr">
+        <text x="58" y="57" text-anchor="start" font-size="30" transform="translate(120 0) scale(-1 1)">B</text>
+        <text x="58" y="57" text-anchor="start" font-size="30">B</text>
+        <text x="60" y="82" text-anchor="middle" font-size="15.5" letter-spacing="5">BANA</text>
+      </g>
+    </symbol>
+    <symbol id="bottle-line" viewBox="0 0 100 160">
+      <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+        <rect x="36" y="1" width="28" height="15" rx="3"/>
+        <path d="M42 16v10M58 16v10"/>
+        <path d="M42 26 L30 35 Q24 36 20 36 H18 Q6 36 6 50 V144 Q6 158 20 158 H80 Q94 158 94 144 V50 Q94 36 82 36 H80 Q76 36 70 35 L58 26 Z"/>
+      </g>
+    </symbol>
+    <symbol id="hanger" viewBox="0 0 120 60">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M60 18 V12 a7 7 0 1 1 7 -7"/>
+        <path d="M60 18 L6 50 Q2 53 6 55 H114 Q118 53 114 50 Z"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- the spray: a puff of mist, then the shop appears -->
+<div class="spray" id="spray" aria-hidden="true">
+  <canvas id="mist"></canvas>
+  <svg class="spray-seal"><use href="#seal"/></svg>
+</div>
+
+<div class="demo-bar">نموذج تصميم مقترح من <b>مدى ديجيتال</b><span class="db-more"> — الصور والفيديو من حساب بانا بوتيك على إنستغرام</span></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="بانا بوتيك — الرئيسية"><svg class="brand-seal"><use href="#seal"/></svg><span class="brand-ar">بانا بوتيك</span></a>
+  <nav class="nav-links" aria-label="أقسام">
+    <a href="#roof">بانا</a><a href="#heart">القلب</a><a href="#strips">عن قرب</a><a href="#film">من المتجر</a><a href="#base">العطر والعنوان</a>
+  </nav>
+  <a class="nav-ig" href="https://www.instagram.com/banaboutique.ksa/" target="_blank" rel="noopener">إنستغرام</a>
+</header>
+
+<!-- the scent gauge: a little bottle that dries down as you scroll -->
+<div class="gauge" id="gauge" aria-hidden="true">
+  <div class="g-bottle">
+    <svg viewBox="0 0 100 160"><defs><clipPath id="gclip"><path d="M42 26 L30 35 Q24 36 20 36 H18 Q6 36 6 50 V144 Q6 158 20 158 H80 Q94 158 94 144 V50 Q94 36 82 36 H80 Q76 36 70 35 L58 26 Z"/></clipPath></defs>
+      <rect id="gFill" x="0" y="36" width="100" height="124" fill="#8c1d1d" clip-path="url(#gclip)"/>
+      <use href="#bottle-line" width="100" height="160" style="color:#b88f3e"/>
+    </svg>
+  </div>
+  <span class="g-note" id="gNote">النفحة الأولى</span>
+</div>
+
+<main id="top">
+
+<!-- 1 · TOP NOTE: the bottle window opens into the shop -->
+<section class="top" id="hero" data-note="النفحة الأولى">
+  <div class="top-stage">
+    <div class="top-photo" id="topPhoto">
+      <img src="assets/img/pearl-1.webp" alt="عباية بيج مطرّزة باللؤلؤ مع حقيبة حمراء — من حساب بانا بوتيك" fetchpriority="high">
+    </div>
+    <svg class="top-outline" id="topOutline" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true"><use href="#bottle-line"/></svg>
+    <div class="top-copy" id="topCopy">
+      <p class="t-kick"><span class="lat">BANA BOUTIQUE</span><span class="dot"></span>النفحة الأولى</p>
+      <h1 class="t-title"><span class="t-ar">بانا</span><span class="t-sub">بوتيك</span></h1>
+      <p class="t-three"><span>عبايات</span><i></i><span>ملابس</span><i></i><span>عطور</span></p>
+      <p class="t-where">حي الملقا · الرياض</p>
+    </div>
+    <div class="top-cue" id="topCue"><span>مرّري</span><i></i></div>
+    <div class="top-after" id="topAfter">
+      <p>ثلاثة أشياء تكمّل الإطلالة، <br>تحت سقف واحد.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · three under one roof (the real bio) -->
+<section class="roof" id="roof" data-note="النفحة الأولى">
+  <div class="roof-head">
+    <p class="kick">ثلاثة تحت سقف واحد</p>
+    <h2 class="split">العباية، والقطعة التي تحتها، والعطر الذي يبقى بعدها.</h2>
+    <blockquote class="bio"><span class="q">«متجر للعبايات — ملابس — عطور»</span><cite>من نبذة حساب بانا بوتيك</cite></blockquote>
+    <p class="lead">في حي الملقا بالرياض، على تقاطع شارع الخير (سابقاً) مع أنس، يجمع بانا الأشياء الثلاثة في مكان واحد — تختارين العباية، ثم ما تحتها، ثم العطر.</p>
+  </div>
+  <ol class="arches">
+    <li class="arch">
+      <figure class="arch-fig mist"><img src="assets/img/abaya-1.webp" alt="عباية سوداء مفتوحة فوق فستان مزهّر وحقيبة حمراء" loading="lazy" style="object-position:50% 30%"></figure>
+      <div class="arch-cap"><span class="num">١</span><h3>عبايات</h3><p>الطبقة التي تُرى أولاً، من بعيد.</p></div>
+    </li>
+    <li class="arch">
+      <figure class="arch-fig mist"><img src="assets/img/sky-2.webp" alt="أزرق سماوي بأكمام من الدانتيل واللمعة" loading="lazy" style="object-position:50% 35%"></figure>
+      <div class="arch-cap"><span class="num">٢</span><h3>ملابس</h3><p>ألوان ونقوش وتطريز، من الرف نفسه.</p></div>
+    </li>
+    <li class="arch arch-scent">
+      <figure class="arch-fig arch-red">
+        <span class="scent-wrap"><svg class="scent-draw" viewBox="0 0 100 160" aria-hidden="true"><use href="#bottle-line"/></svg><span class="scent-word lat" aria-hidden="true">BANA</span></span>
+        <span class="drift" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </figure>
+      <div class="arch-cap"><span class="num">٣</span><h3>عطور</h3><p>الطبقة التي لا تُرى، وتبقى.</p></div>
+    </li>
+  </ol>
+</section>
+
+<!-- 3 · HEART: the mist settles on the rail -->
+<section class="veil" id="heart" data-note="القلب">
+  <div class="veil-pin">
+    <img class="veil-img" src="assets/img/linen-2.webp" alt="فستان رمادي مزرق بصدر مشغول بخطوط ذهبية وشراشيب" loading="lazy">
+    <div class="veil-fog" aria-hidden="true"></div>
+    <div class="veil-copy">
+      <p class="kick lat-kick"><span class="lat">HEART</span> القلب</p>
+      <h2>قلب المتجر<br>على الرف</h2>
+      <p>يستقر الرذاذ، وتتضح القطع واحدة واحدة.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rail" id="rail" data-note="القلب">
+  <div class="rail-pin">
+    <div class="rail-head">
+      <p class="kick">على الرف</p>
+      <p class="rail-count"><b id="railNow">١</b> / <span id="railAll">٩</span></p>
+    </div>
+    <div class="rail-rod" aria-hidden="true"></div>
+    <ul class="rail-track" id="railTrack"></ul>
+    <p class="rail-hint">القطع تتمايل مع حركتك — المسي أي قطعة لتكبيرها</p>
+  </div>
+</section>
+
+<!-- 4 · details on the blotter strips -->
+<section class="strips" id="strips" data-note="القلب">
+  <div class="strips-pin">
+    <div class="strips-head">
+      <p class="kick">عن قُرب</p>
+      <h2>كما يُجرَّب العطر على الشريط —<br>تفصيلة، ثم تفصيلة.</h2>
+    </div>
+    <div class="dial" id="dial"></div>
+    <div class="strips-cap" aria-live="polite"><b id="stripName">لؤلؤ</b><span class="strips-tip">المسي الشريط لتكبير التفصيلة</span></div>
+  </div>
+</section>
+
+<!-- 5 · film from the shop -->
+<section class="film" id="film" data-note="القلب">
+  <div class="film-head">
+    <p class="kick">من المتجر</p>
+    <h2 class="split">لقطات قصيرة من حساب بانا: الحركة تقول ما لا تقوله الصورة.</h2>
+  </div>
+  <div class="film-row">
+    <figure class="clip">
+      <div class="clip-frame"><video muted loop playsinline preload="none" poster="assets/video/reel-lace.jpg" data-src="assets/video/reel-lace.mp4"></video></div>
+      <figcaption><span class="lat">01</span>سماوي ودانتيل</figcaption>
+    </figure>
+    <figure class="clip">
+      <div class="clip-frame"><video muted loop playsinline preload="none" poster="assets/video/reel-abaya.jpg" data-src="assets/video/reel-abaya.mp4"></video></div>
+      <figcaption><span class="lat">02</span>عباية سوداء فوق الورد</figcaption>
+    </figure>
+    <figure class="clip">
+      <div class="clip-frame"><video muted loop playsinline preload="none" poster="assets/video/reel-pearl.jpg" data-src="assets/video/reel-pearl.mp4"></video></div>
+      <figcaption><span class="lat">03</span>لؤلؤ وأحمر</figcaption>
+    </figure>
+  </div>
+  <a class="film-more" href="https://www.instagram.com/banaboutique.ksa/reels/" target="_blank" rel="noopener">كل اللقطات على إنستغرام</a>
+</section>
+
+<!-- 6 · BASE: the perfume, and the address that stays -->
+<section class="base" id="base" data-note="القاعدة">
+  <div class="base-scent">
+    <div class="big-bottle" id="bigBottle" aria-hidden="true">
+      <svg viewBox="0 0 100 160">
+        <defs><clipPath id="bclip"><path d="M42 26 L30 35 Q24 36 20 36 H18 Q6 36 6 50 V144 Q6 158 20 158 H80 Q94 158 94 144 V50 Q94 36 82 36 H80 Q76 36 70 35 L58 26 Z"/></clipPath>
+          <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2484a" stop-opacity=".85"/><stop offset=".35" stop-color="#a3282a"/><stop offset="1" stop-color="#7d1719"/></linearGradient></defs>
+        <g clip-path="url(#bclip)"><rect id="bLiquid" x="0" y="160" width="100" height="130" fill="url(#liq)"/><rect x="12" y="40" width="7" height="112" rx="3.5" fill="#fff" opacity=".16"/></g>
+        <g id="bLines" fill="none" stroke="#b88f3e" stroke-width=".9" stroke-linejoin="round">
+          <rect x="36" y="1" width="28" height="15" rx="3" pathLength="1"/>
+          <path d="M42 16v10M58 16v10" pathLength="1"/>
+          <path d="M42 26 L30 35 Q24 36 20 36 H18 Q6 36 6 50 V144 Q6 158 20 158 H80 Q94 158 94 144 V50 Q94 36 82 36 H80 Q76 36 70 35 L58 26 Z" pathLength="1"/>
+        </g>
+        <text x="50" y="104" text-anchor="middle" font-family="Cinzel, serif" font-size="9" letter-spacing="3" fill="#e2c27f" id="bWord">BANA</text>
+      </svg>
+      <span class="drift" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="base-copy">
+      <p class="kick lat-kick"><span class="lat">BASE</span> القاعدة</p>
+      <h2 class="split">العطر لا يظهر في الصورة، لكنه آخر ما تضعينه وأول ما يصل.</h2>
+      <p class="lead">في بانا، العطور رفّ ثالث بجانب العبايات والملابس — تحت سقف واحد. اسألي عنها في المتجر أو على إنستغرام.</p>
+    </div>
+  </div>
+
+  <div class="visit" id="visit">
+    <div class="visit-copy">
+      <p class="kick">ما يبقى بعد الزيارة</p>
+      <h2>العنوان</h2>
+      <dl class="facts">
+        <div><dt>الحي</dt><dd>حي الملقا، الرياض</dd></div>
+        <div><dt>التقاطع</dt><dd>طريق الأمير محمد بن سعد (شارع الخير سابقاً) مع شارع أنس بن مالك</dd></div>
+        <div><dt>العلامة</dt><dd>ثاني عمارة بعد هرفي، على شارع الخير</dd></div>
+        <div><dt>مواعيد الدوام</dt><dd class="hours"><b>٢:٠٠</b> ظهراً — <b>٩:٠٠</b> مساءً</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn btn-red" href="https://www.instagram.com/banaboutique.ksa/" target="_blank" rel="noopener">تابعي بانا على إنستغرام</a>
+        <a class="btn btn-line" href="https://ig.me/m/banaboutique.ksa" target="_blank" rel="noopener">اسألي عن قطعة</a>
+      </div>
+    </div>
+    <figure class="map" aria-label="رسم توضيحي للموقع">
+      <svg viewBox="0 0 400 300" role="img" aria-labelledby="mapT">
+        <title id="mapT">رسم توضيحي: بانا بوتيك ثاني عمارة بعد هرفي على شارع الخير، قرب تقاطعه مع أنس بن مالك</title>
+        <rect width="400" height="300" fill="#f1e3d0"/>
+        <g fill="#ead8c0"><rect x="14" y="14" width="96" height="104" rx="6"/><rect x="14" y="182" width="150" height="104" rx="6"/><rect x="176" y="182" width="136" height="104" rx="6"/><rect x="348" y="14" width="40" height="104" rx="6"/><rect x="348" y="182" width="40" height="104" rx="6"/></g>
+        <path d="M0 150 H400" stroke="#d9c2a3" stroke-width="34"/>
+        <path d="M0 150 H400" stroke="#fffaf3" stroke-width="30"/>
+        <path d="M0 150 H316 M344 150 H400" stroke="#d8c3a6" stroke-width="1.2" stroke-dasharray="8 8"/>
+        <path d="M330 0 V300" stroke="#d9c2a3" stroke-width="28"/>
+        <path d="M330 0 V300" stroke="#fffaf3" stroke-width="24"/>
+        <g font-family="Noto Naskh Arabic, serif" fill="#6b5448" font-size="12.5">
+          <text x="160" y="177" text-anchor="middle">شارع الخير (سابقاً) · طريق الأمير محمد بن سعد</text>
+          <text x="330" y="60" text-anchor="middle" transform="rotate(90 330 60)" dy="4">أنس بن مالك</text>
+        </g>
+        <g>
+          <rect x="250" y="96" width="56" height="38" rx="4" fill="#fffaf3" stroke="#c9ad88"/>
+          <text x="278" y="120" text-anchor="middle" font-family="Noto Naskh Arabic, serif" font-size="13" fill="#6b5448">هرفي</text>
+          <rect x="186" y="96" width="56" height="38" rx="4" fill="#fffaf3" stroke="#c9ad88"/>
+          <text x="214" y="120" text-anchor="middle" font-family="Noto Naskh Arabic, serif" font-size="12" fill="#a08670">عمارة</text>
+          <rect x="112" y="86" width="66" height="48" rx="5" fill="#fff" stroke="#8c1d1d" stroke-width="1.4" id="mBana"/>
+          <text x="145" y="119" text-anchor="middle" font-family="Reem Kufi, sans-serif" font-size="15" fill="#8c1d1d">بانا</text>
+        </g>
+        <g id="mPin" transform="translate(145 62)">
+          <circle r="16" fill="#8c1d1d"/><circle r="16" fill="none" stroke="#d9b062" stroke-opacity=".5"/>
+          <text y="5" text-anchor="middle" font-family="Cinzel, serif" font-size="13" fill="#d9b062">B</text>
+          <circle class="pulse" r="16" fill="none" stroke="#8c1d1d"/>
+        </g>
+        <path id="mWalk" d="M318 150 C300 140 260 142 240 146 S170 140 150 136" fill="none" stroke="#b88f3e" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>
+      </svg>
+      <figcaption>رسم توضيحي — ليس بمقياس. من وصف الحساب: «ثاني عمارة بعد هرفي، شارع الخير».</figcaption>
+    </figure>
+  </div>
+
+  <div class="hl">
+    <p class="kick">من القصص المميّزة على الحساب</p>
+    <ul class="hl-row">
+      <li><a href="https://www.instagram.com/banaboutique.ksa/" target="_blank" rel="noopener"><span class="ring"><svg><use href="#seal"/></svg></span><b>Soft Opening</b></a></li>
+      <li><a href="https://www.instagram.com/banaboutique.ksa/" target="_blank" rel="noopener"><span class="ring ring-ic"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span><b>تسليم فوري</b></a></li>
+      <li><a href="https://www.instagram.com/banaboutique.ksa/" target="_blank" rel="noopener"><span class="ring ring-ic"><svg viewBox="0 0 24 24"><path d="M3 12.5V4h8.5L21 13.5 13.5 21 3 12.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.4" fill="currentColor"/></svg></span><b>Sold out</b></a></li>
+      <li><a href="https://www.instagram.com/banaboutique.ksa/" target="_blank" rel="noopener"><span class="ring ring-ic"><svg viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.2A7 7 0 0 0 5 9.8C5 14.8 12 22 12 22z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="10" r="2.4" fill="currentColor"/></svg></span><b>Location</b></a></li>
+    </ul>
+    <p class="hl-handle"><a class="lat" href="https://www.instagram.com/banaboutique.ksa/" target="_blank" rel="noopener">@banaboutique.ksa</a><span><bdi dir="ltr">2,180</bdi> متابِع على إنستغرام</span></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <svg class="foot-seal"><use href="#seal"/></svg>
+  <p class="foot-name">بانا بوتيك</p>
+  <p class="foot-three">عبايات · ملابس · عطور</p>
+  <p class="foot-where">حي الملقا، الرياض — مواعيد الدوام ٢ ظهراً – ٩ مساءً</p>
+  <div class="foot-row"><span>الصور والفيديو من حساب بانا بوتيك على إنستغرام</span><span>نموذج تصميم مقترح من مدى ديجيتال</span></div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة" hidden>
+  <button class="lb-x" id="lbX" aria-label="إغلاق">×</button>
+  <img id="lbImg" alt="">
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="assets/js/lenis.min.js?v=1"></script>
+<script src="assets/js/app.js?v=6"></script>
+</body>
+</html>
