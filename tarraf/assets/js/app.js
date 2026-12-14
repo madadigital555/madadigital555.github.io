@@ -267,11 +267,29 @@
   }
 
   /* ── 7:00 STUDIO: the film opens like a spotlight, then settles into a mat like a print; the numbers count up ── */
-  var stVid = $("#stVid"), stTc = $("#stTc"), small = innerWidth <= 900, cnt = { v: 0 }, cEl = $("[data-count]");
+  /* a reel of takes: each clip plays ~6s, then cross-fades into the next; tap the frame to cut early */
+  var clips = Array.prototype.slice.call(document.querySelectorAll(".st-clip")), stCur = 0, stOn = false, TAKE = 6.2;
+  var stTc = $("#stTc"), stTake = $("#stTake"), stBar = $("#stBar"), small = innerWidth <= 900, cnt = { v: 0 }, cEl = $("[data-count]");
+  stBar.innerHTML = clips.map(function () { return "<s><span></span></s>"; }).join("");
+  var bars = Array.prototype.slice.call(stBar.querySelectorAll("span"));
+  function warm(i) { var v = clips[i]; if (v.preload !== "auto") { v.preload = "auto"; v.load(); } }
+  function playCur() { var v = clips[stCur]; warm(stCur); warm((stCur + 1) % clips.length); v.play().catch(function () {}); }
+  function cut(to) {
+    var prev = clips[stCur]; stCur = (to == null ? stCur + 1 : to) % clips.length;
+    var v = clips[stCur]; v.currentTime = 0;
+    clips.forEach(function (c) { c.classList.toggle("on", c === v); });
+    bars.forEach(function (b, i) { b.style.transform = "scaleX(" + (i < stCur ? 1 : 0) + ")"; });
+    stTake.textContent = "TAKE " + pad2(stCur + 1) + "/" + pad2(clips.length);
+    if (stOn) playCur();
+    setTimeout(function () { if (prev !== clips[stCur]) prev.pause(); }, 950);
+  }
+  clips.forEach(function (c) { c.addEventListener("ended", function () { if (c === clips[stCur]) cut(); }); });
+  $("#stReel").addEventListener("click", function () { cut(); });
+  $("#stReel").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cut(); } });
   var stTl = gsap.timeline({ scrollTrigger: { trigger: "#stStage", pin: true, start: "top top", end: "+=140%", scrub: 1,
-      onToggle: function (s) { if (s.isActive && !reduce) { stVid.preload = "auto"; stVid.play().catch(function () {}); } else stVid.pause(); } } });
+      onToggle: function (s) { stOn = s.isActive && !reduce; if (stOn) playCur(); else clips.forEach(function (c) { c.pause(); }); } } });
   stTl.fromTo("#stFilm", { clipPath: "circle(9% at 50% 50%)" }, { clipPath: "circle(75% at 50% 50%)", ease: "power2.inOut", duration: 1 }, 0)
-      .fromTo("#stVid", { scale: 1.25 }, { scale: 1, ease: "none", duration: 1 }, 0)
+      .fromTo("#stReel", { scale: 1.25 }, { scale: 1, ease: "none", duration: 1 }, 0)
       .fromTo("#stGlow", { opacity: 0 }, { opacity: 1, ease: "none", duration: 0.6 }, 0)
       .to("#stW1", small ? { yPercent: -50, opacity: 0, duration: 0.55 } : { xPercent: 25, opacity: 0, duration: 0.55 }, 0)
       .to("#stW2", small ? { yPercent: 50, opacity: 0, duration: 0.55 } : { xPercent: -25, opacity: 0, duration: 0.55 }, 0)
@@ -281,8 +299,11 @@
       .from(".st-facts li", { y: 30, opacity: 0, stagger: 0.08, duration: 0.4 }, 0.5)
       .to(cnt, { v: 127, duration: 0.5, ease: "power2.out", onUpdate: function () { cEl.textContent = Math.round(cnt.v); } }, 0.5);
   gsap.ticker.add(function () {
-    if (stVid.paused) return;
-    var t = stVid.currentTime || 0;
+    var v = clips[stCur];
+    if (v.paused) return;
+    var t = v.currentTime || 0, len = Math.min(TAKE, (v.duration || TAKE) - 0.15);
+    bars[stCur].style.transform = "scaleX(" + Math.min(1, t / len) + ")";
+    if (t >= len) { cut(); return; }
     stTc.textContent = "00:00:" + pad2(Math.floor(t) % 60) + ":" + pad2(Math.floor((t % 1) * 25));
   });
 

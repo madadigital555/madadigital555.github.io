@@ -191,7 +191,13 @@ html.lenis, html.lenis body { height: auto; }
 .st-mat { position: absolute; inset: -16px -16px -54px; background: linear-gradient(180deg, #fffaf1, var(--mat)); box-shadow: inset 0 0 0 1px rgba(181, 138, 58, .5), 0 0 0 6px rgba(255, 251, 244, .6), 0 0 0 7px rgba(181, 138, 58, .3), 0 50px 80px -40px rgba(70, 50, 30, .5); opacity: 0; }
 .st-cap { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-family: var(--disp); font-size: 15px; color: var(--mut); }
 .st-film { position: relative; height: min(76vh, 720px); aspect-ratio: 9 / 16; overflow: hidden; background: var(--sand); clip-path: circle(9% at 50% 50%); }
-.st-film video { width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); }
+.st-reel { position: absolute; inset: 0; transform: scale(1.25); cursor: pointer; outline: 0; }
+.st-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s ease, transform 6s ease-out; transform: scale(1.06); }
+.st-clip.on { opacity: 1; transform: scale(1); }
+.vf-take { position: absolute; top: 8px; right: 30px; }
+.vf-bar { direction: ltr; position: absolute; left: 30px; right: 30px; bottom: 26px; height: 2px; display: flex; gap: 5px; }
+.vf-bar s { flex: 1; background: rgba(255, 255, 255, .3); overflow: hidden; text-decoration: none; }
+.vf-bar s span { display: block; width: 100%; height: 100%; background: rgba(255, 255, 255, .95); transform: scaleX(0); transform-origin: left; }
 .st-vf { position: absolute; inset: 14px; pointer-events: none; color: #fff; font: 500 11px/1 var(--lat); letter-spacing: .12em; text-shadow: 0 1px 4px rgba(0, 0, 0, .45); opacity: 0; }
 .st-vf i { position: absolute; width: 22px; height: 22px; border: 0 solid rgba(255, 255, 255, .9); }
 .st-vf i:nth-child(1) { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; } .st-vf i:nth-child(2) { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }

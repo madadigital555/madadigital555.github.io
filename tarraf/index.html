@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500;1,600&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=6">
+<link rel="stylesheet" href="assets/css/style.css?v=8">
 </head>
 <body>
 <!-- the sky behind everything: the sun sets, the moon rises, the stars come out as the evening passes -->
@@ -107,8 +107,14 @@
       <div class="st-box">
         <div class="st-mat" id="stMat" aria-hidden="true"><span class="st-cap">استوديو ترف — خلف الكواليس</span></div>
         <div class="st-film" id="stFilm">
-          <video id="stVid" src="assets/video/studio.mp4" poster="assets/video/studio.jpg" muted loop playsinline preload="none" aria-label="خلف كواليس تصوير مجموعة ترف"></video>
-          <div class="st-vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="vf-rec ltr"><b></b>REC</span><span class="vf-tc ltr" id="stTc">00:00:00:00</span></div>
+          <div class="st-reel" id="stReel" role="button" tabindex="0" aria-label="خلف كواليس تصوير مجموعة ترف — اضغطي للقطة التالية">
+            <video class="st-clip on" src="assets/video/studio.mp4" poster="assets/video/studio.jpg" muted playsinline preload="none"></video>
+            <video class="st-clip" src="assets/video/st-1.mp4" poster="assets/video/st-1.jpg" muted playsinline preload="none"></video>
+            <video class="st-clip" src="assets/video/st-2.mp4" poster="assets/video/st-2.jpg" muted playsinline preload="none"></video>
+            <video class="st-clip" src="assets/video/st-3.mp4" poster="assets/video/st-3.jpg" muted playsinline preload="none"></video>
+            <video class="st-clip" src="assets/video/st-4.mp4" poster="assets/video/st-4.jpg" muted playsinline preload="none"></video>
+          </div>
+          <div class="st-vf" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="vf-rec ltr"><b></b>REC</span><span class="vf-take ltr" id="stTake">TAKE 01/05</span><span class="vf-bar" id="stBar"></span><span class="vf-tc ltr" id="stTc">00:00:00:00</span></div>
         </div>
       </div>
       <div class="st-copy">
@@ -178,6 +184,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="assets/js/lenis.min.js?v=1"></script>
-<script src="assets/js/app.js?v=8"></script>
+<script src="assets/js/app.js?v=10"></script>
 </body>
 </html>
