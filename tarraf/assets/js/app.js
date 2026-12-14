@@ -79,7 +79,8 @@
     skySun.style.setProperty("--sunc", lerp("#f6dc9a", "#f3b39c", s1));
     // the moon rises over the lookbook and stands high by closing time
     var u = clamp(0, 1, (k - 0.4) / 0.6), e = 1 - Math.pow(1 - u, 2);
-    skyMoon.style.transform = "translate3d(" + (vw * (-0.04 + 0.36 * e)).toFixed(1) + "px," + (vh * (0.42 - 0.28 * e)).toFixed(1) + "px,0)";
+    var mx = vw <= 900 ? 1.04 - 0.22 * e : 1.04 - 0.34 * e, my = vw <= 900 ? 0.5 - 0.3 * e : 0.42 - 0.28 * e;
+    skyMoon.style.transform = "translate3d(" + (vw * mx).toFixed(1) + "px," + (vh * my).toFixed(1) + "px,0)";
     skyMoon.style.opacity = clamp(0, 1, u / 0.15).toFixed(3);
     skyStars.style.opacity = (clamp(0, 1, (k - 0.55) / 0.3) * 0.95).toFixed(3);
     var m = Math.round(mf);
@@ -128,11 +129,13 @@
         .to(doorIn, { opacity: 0, scale: 0.9, ease: "power1.in", duration: 0.24 }, 0.28)
         .to("#doorVista", { opacity: 1, ease: "none", duration: 0.22 }, 0.3)
         .to(door, { scale: doorScale, ease: "power2.in", duration: 0.5 }, 0.32)
-        .fromTo("#hrNext", { opacity: 0, y: 40 }, { opacity: 1, y: 0, ease: "power2.out", duration: 0.13 }, 0.76)
-        .to("#doorVista", { opacity: 0, ease: "none", duration: 0.12 }, 0.84);
+        .to("#doorVista", { opacity: 0, ease: "none", duration: 0.12 }, 0.68)
+        .fromTo("#hrNext", { opacity: 0, y: 40 }, { opacity: 1, y: 0, ease: "power2.out", duration: 0.14 }, 0.74)
+        .set({}, {}, 1);
 
   function intro() {
     var cur = $("#curtain");
+    if (reduce) { if (cur) cur.remove(); return; }
     gsap.from(colEls, { yPercent: function (i) { return i % 2 ? -30 : 30; }, opacity: 0, duration: 1.8, ease: "expo.out", stagger: 0.08, delay: reduce ? 0 : 1.1 });
     gsap.from(door, { y: 40, opacity: 0, duration: 1.6, ease: "expo.out", delay: reduce ? 0 : 1.3 });
     gsap.from(doorIn.children, { y: 24, opacity: 0, duration: 1.2, ease: "expo.out", stagger: 0.1, delay: reduce ? 0 : 1.6 });
@@ -161,7 +164,7 @@
     G.gap = small ? vh * 0.5 : vh * 0.72;
     G.ang = small ? 44 : 56;
     G.D = G.gap * (N + 2);
-    var cy = small ? -vh * 0.05 : -vh * 0.02;
+    var cy = small ? -vh * 0.015 : -vh * 0.02;
     var floorY = cy + G.fh / 2 + vh * (small ? 0.1 : 0.16), ceilY = cy - G.fh / 2 - vh * (small ? 0.16 : 0.3);
     var wh = floorY - ceilY, inset = G.fw * 0.42, wainH = wh * (small ? 0.2 : 0.17), mould = Math.max(6, G.fw * 0.035);
     var reflect = 2 * (floorY - (cy + G.fh / 2)), rod = (cy - G.fh / 2) - ceilY, Z0 = G.P * 1.3, DL = G.D + Z0;
@@ -206,6 +209,7 @@
     var mh = (wh - wainH) * 0.84, mw = mh * (small ? 0.66 : 0.6), mgap = wainH * 0.55;
     html += '<div class="cr-end" style="width:' + G.W + "px;height:" + wh + "px;transform:translate3d(" + (-G.W / 2) + "px," + ceilY + "px," + (-G.D) + 'px)">' +
       '<i class="e-pool"></i><i class="w-crown"></i><i class="w-wain" style="height:' + wainH.toFixed(1) + 'px"></i>' +
+      [-1, 1].map(function (sd) { return '<i class="w-sc" style="--s:' + (G.fh * 0.1).toFixed(1) + "px;left:" + (G.W / 2 + sd * mw * 0.95).toFixed(1) + "px;top:" + (wh - wainH - mgap - mh * 0.62).toFixed(1) + 'px"><b></b></i>'; }).join("") +
       '<div class="cr-mirror" style="width:' + mw.toFixed(1) + "px;height:" + mh.toFixed(1) + "px;margin-bottom:" + mgap.toFixed(1) + "px;--in:" + (mw * 0.07).toFixed(1) + "px;padding:" + (mw * 0.12).toFixed(1) + "px;-webkit-box-reflect:below " + (2 * mgap).toFixed(1) + 'px linear-gradient(transparent 60%, rgba(255,255,255,.22))">' +
       '<b style="font-size:' + (mh * 0.24).toFixed(1) + 'px">ترف</b><span style="font-size:' + (mh * 0.058).toFixed(1) + 'px">والإطلالة الأخيرة… لكِ</span><small class="ltr" style="font-size:' + (mh * 0.03).toFixed(1) + 'px">TARAF · OLAYA</small></div></div>';
     world.innerHTML = html;
@@ -218,6 +222,7 @@
     shownPl = i;
     var end = i < 0;
     plac.classList.toggle("end", end);
+    $("#plOf").style.visibility = end ? "hidden" : "";
     if (end) {
       plN.textContent = "✦"; plK.textContent = "نهاية الممر"; plT.textContent = "والإطلالة الأخيرة… لكِ";
       plD.textContent = "جرّبي فستانك في البوتيك — يومياً من ٤:١٥ إلى ١٠:٤٥ مساءً."; plA.textContent = "احجزي موعد قياس";
@@ -249,6 +254,9 @@
   gsap.timeline({ scrollTrigger: { trigger: "#crStage", pin: true, start: "top top", end: "+=" + N * 70 + "%", scrub: 1, invalidateOnRefresh: true,
       onUpdate: function (s) { crBar.style.transform = "scaleX(" + s.progress.toFixed(4) + ")"; } } })
     .fromTo(cam, { z: 0 }, { z: function () { return G.end; }, ease: "none", onUpdate: renderCorr });
+  // arriving from the chapter card: the gallery surfaces out of the cream instead of sliding in with a hard edge
+  gsap.fromTo("#crVeil", { opacity: 1 }, { opacity: 0, ease: "power3.in", scrollTrigger: { trigger: "#corr", start: "top bottom", end: "top top", scrub: true } });
+  gsap.fromTo(view, { scale: 0.92 }, { scale: 1, ease: "none", scrollTrigger: { trigger: "#corr", start: "top bottom", end: "top top", scrub: true } });
   gsap.from(".cr-head", { opacity: 0, y: 30, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: "#corr", start: "top 60%" } });
   if (fine && !reduce) {
     var po = { x: 50, y: 46 };

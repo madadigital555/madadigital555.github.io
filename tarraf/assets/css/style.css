@@ -106,6 +106,7 @@ html.lenis, html.lenis body { height: auto; }
 .cr-head h2 { font-size: clamp(30px, 3.6vw, 54px); line-height: 1.2; text-shadow: 0 2px 24px rgba(255, 250, 240, .9); }
 .cr-view { position: absolute; inset: 0; perspective: 900px; perspective-origin: 50% 46%; }
 .cr-world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.cr-veil { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(180deg, var(--sky) 0%, var(--sky) 40%, transparent 85%); }
 .cr-wall, .cr-floor, .cr-ceil, .cr-frame, .cr-end { position: absolute; left: 0; top: 0; backface-visibility: visible; }
 .cr-wall i, .cr-floor i, .cr-end i { position: absolute; display: block; pointer-events: none; }
 
@@ -139,7 +140,7 @@ html.lenis, html.lenis body { height: auto; }
 /* ceiling: a glass roof — gilt ribs, the evening sky shows through */
 .cr-ceil { transform-origin: 0 0;
   background:
-    repeating-linear-gradient(0deg, rgba(181, 138, 58, .55) 0 3px, transparent 3px var(--rib)),
+    repeating-linear-gradient(0deg, rgba(181, 138, 58, .12) 0 1px, rgba(181, 138, 58, .5) 1px 5px, rgba(181, 138, 58, .12) 5px 6px, transparent 6px var(--rib)),
     linear-gradient(90deg, #d9c29a 0 16px, rgba(181, 138, 58, .5) 16px 18px, transparent 18px calc(25% - 1px), rgba(181, 138, 58, .3) calc(25% - 1px) 25%, transparent 25% calc(50% - 1px), rgba(181, 138, 58, .3) calc(50% - 1px) 50%, transparent 50% calc(75% - 1px), rgba(181, 138, 58, .3) calc(75% - 1px) 75%, transparent 75% calc(100% - 18px), rgba(181, 138, 58, .5) calc(100% - 18px) calc(100% - 16px), #d9c29a calc(100% - 16px)),
     linear-gradient(rgba(255, 255, 255, .14), rgba(255, 255, 255, .14)); }
 
@@ -278,6 +279,7 @@ html.lenis, html.lenis body { height: auto; }
   .hn-sub { font-size: 18px; padding: 0 24px; }
   .hr-cue { bottom: 30px; }
   .cr-head { top: 94px; }
+  .cr-view { perspective-origin: 50% 50%; }
   .cr-head h2 { font-size: 30px; }
   .cr-head .hour { font-size: 14px; margin-bottom: 0; }
   .cr-plac { bottom: 18px; gap: 12px; padding: 12px 14px 15px; width: calc(100% - 28px); }
