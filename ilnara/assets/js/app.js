@@ -200,7 +200,7 @@
   var cells = $$(".br-cell", ring), RAD = 400, lean = { v: 0 }, shown = -1, spin = { s: 0, d: 0 }, STEP = 360 / N;
   function spinSet() { gsap.set(ring, { rotationY: spin.s + spin.d }); ringShade(); }
   function ringLayout() {
-    var cw = innerWidth <= 900 ? Math.min(innerWidth * 0.36, 190, innerHeight * 0.24) : Math.min(innerWidth * 0.15, 250, innerHeight * 0.3);
+    var cw = innerWidth <= 900 ? Math.min(innerWidth * 0.52, 270, innerHeight * 0.36) : Math.min(innerWidth * 0.2, 340, innerHeight * 0.44);
     stage.style.setProperty("--cw", cw + "px");
     RAD = Math.round(cw / (2 * Math.tan(Math.PI / N)) * 1.2);
     cells.forEach(function (c, i) { c.style.transform = "rotateY(" + (i * 360 / N) + "deg) translateZ(" + RAD + "px)"; });
