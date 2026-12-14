@@ -113,7 +113,24 @@
   const pls = $$(".pl");
   const openPl = p => pls.forEach(x => x.classList.toggle("on", x === p));
   openPl(pls[0]);
-  pls.forEach(p => { p.addEventListener("pointerenter", () => fine && openPl(p)); p.addEventListener("click", () => openPl(p)); });
+  pls.forEach(p => p.addEventListener("click", () => openPl(p)));
+  /* hover picks the panel from the layout the row is heading to, not the one mid-transition:
+     an opening panel grows under the cursor, so it can never flip back and forth */
+  const plRow = $(".pl-row");
+  const pickPl = cx => {
+    const r = plRow.getBoundingClientRect(), cs = getComputedStyle(plRow);
+    const pl = parseFloat(cs.paddingLeft), pr = parseFloat(cs.paddingRight), gap = parseFloat(cs.columnGap) || 0;
+    const inner = r.width - pl - pr, n = pls.length, cur = pls.findIndex(p => p.classList.contains("on"));
+    const w = pls.map((_, i) => (i === cur ? 2.1 : 1)), sum = w.reduce((a, b) => a + b, 0), avail = inner - gap * (n - 1);
+    let x = cx - r.left - pl; if (cs.direction === "rtl") x = inner - x;
+    for (let i = 0, acc = 0; i < n; i++) { acc += (w[i] / sum) * avail; if (x < acc + gap / 2) return i; acc += gap; }
+    return n - 1;
+  };
+  plRow.addEventListener("pointermove", e => {
+    if (!fine || e.pointerType === "touch") return;
+    const p = pls[pickPl(e.clientX)];
+    if (p && !p.classList.contains("on")) openPl(p);
+  });
 
   /* ---------- BMI ---------- */
   const hIn = $("#hIn"), wIn = $("#wIn"), aIn = $("#aIn"), act = $("#actIn");
