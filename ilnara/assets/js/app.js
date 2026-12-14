@@ -45,14 +45,16 @@
 
   /* ── HERO ── */
   var mastSplit = SplitText.create("#mast", { type: "chars", charsClass: "char" });
-  var chars = mastSplit.chars, hCout = $("#hCout"), arch = $("#arch");
+  var chars = mastSplit.chars, hCout = $("#hCout"), hCyr = $("#hCyr"), arch = $("#arch");
   gsap.set(chars, { yPercent: 105, opacity: 0 });
-  gsap.set([hCout, ".h-meta", ".h-foot"], { opacity: 0, y: 24 });
+  gsap.set([hCout, hCyr, ".h-meta", ".h-foot"], { opacity: 0, y: 24 });
 
   function heroIn() {
     gsap.to(chars, { yPercent: 0, opacity: 1, duration: 1.5, ease: "expo.out", stagger: { each: 0.07, from: "center" } });
     gsap.to([".h-meta", ".h-foot"], { opacity: 1, y: 0, duration: 1.2, ease: "expo.out", delay: 0.4, stagger: 0.1 });
     gsap.to(hCout, { opacity: 1, y: 0, duration: 1.4, ease: "expo.out", delay: 0.7 });
+    gsap.to(hCyr, { opacity: 1, y: 0, duration: 1.4, ease: "expo.out", delay: 0.9 });
+    gsap.fromTo(".arch-line", { opacity: 0, scale: 0.94, clipPath: "inset(100% 0% 0% 0%)" }, { opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 2, ease: "expo.out", delay: 0.35 });
   }
   // scrolling away: the name parts around her, the arch lifts
   var mid = (chars.length - 1) / 2;
@@ -61,7 +63,8 @@
     heroTl.to(c, { x: function () { return (i - mid) * innerWidth * 0.07; }, yPercent: -Math.abs(i - mid) * 14, opacity: 0.15, ease: "none" }, 0);
   });
   heroTl.to(arch, { yPercent: -14, scale: 1.08, ease: "none" }, 0)
-        .to(hCout, { xPercent: -40, opacity: 0, ease: "none" }, 0);
+        .to(hCout, { xPercent: -40, opacity: 0, ease: "none" }, 0)
+        .to(hCyr, { xPercent: 30, opacity: 0, ease: "none" }, 0);
 
   // the cursor leaves a trail of looks across the cover
   if (fine && !reduce) {
@@ -88,7 +91,7 @@
     if (!loader) { heroIn(); return; }
     if (reduce) { loader.remove(); heroIn(); return; }
     if (lenis) lenis.stop();
-    var imgs = $$("#ldStack img"), top = imgs[imgs.length - 1], n = { v: 0 }, ldN = $("#ldN"), done = false, vid = $("#heroVid");
+    var imgs = $$("#ldStack img"), frames = $$("#ldStack .ld-k"), top = frames[frames.length - 1], n = { v: 0 }, ldN = $("#ldN"), done = false, vid = $("#heroVid");
     gsap.set(arch, { autoAlpha: 0 });
     function finish() {
       if (done) return; done = true;
@@ -100,14 +103,14 @@
     var tl = gsap.timeline({ onComplete: finish });
     tl.to(n, { v: 100, duration: 2.2, ease: "power2.inOut", onUpdate: function () { ldN.textContent = pad2(Math.min(99, Math.round(n.v))); } }, 0);
     imgs.forEach(function (im, i) {
-      tl.fromTo(im, { clipPath: "inset(100% 0% 0% 0%)", rotation: i === imgs.length - 1 ? 0 : R(-7, 7), scale: 1.12 },
+      gsap.set(frames[i], { rotation: i === imgs.length - 1 ? 0 : R(-7, 7) });
+      tl.fromTo(im, { clipPath: "inset(100% 0% 0% 0%)", scale: 1.12 },
         { clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration: 0.75, ease: "expo.out" }, 0.1 + i * 0.36);
     });
     tl.add(function () {
-      gsap.to([".ld-word", ".ld-num"].concat(imgs.slice(0, -1)), { opacity: 0, duration: 0.5 });
+      gsap.to([".ld-word", ".ld-num"].concat(frames.slice(0, -1)), { opacity: 0, duration: 0.5 });
       Flip.fit(top, arch, { duration: 1.15, ease: "expo.inOut", absolute: true });
       gsap.to(loader, { backgroundColor: "rgba(251,248,244,0)", duration: 0.9, delay: 0.45, ease: "power1.inOut" });
-      gsap.to(top, { borderRadius: "999px 999px 6px 6px", boxShadow: "0 50px 90px -30px rgba(90,60,50,.35)", duration: 1.1, ease: "expo.inOut" });
       gsap.delayedCall(0.55, heroIn);
     }, 2.3);
     tl.to({}, { duration: 1.2 });
@@ -155,7 +158,9 @@
     jNeedle.style.opacity = 1;
   }
   var T0 = 0.14, TD = 0.8; // thread start + duration on the timeline; the eye sits at ~65% of its length
-  var jr = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".jr-map", start: "top 78%", end: "bottom 42%", scrub: 1 } });
+  var jrMap = $(".jr-map");
+  var jr = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".jr-map", start: "top 85%", end: function () { return innerWidth <= 900 ? "bottom 70%" : "bottom 94%"; }, scrub: 1,
+    onUpdate: function (st) { jrMap.classList.toggle("snowing", st.progress > 0.12); } } });
   jr.to("#skyRu .stitch", { scaleX: 1, duration: 0.12 }, 0)
     .to(skyRu, { strokeDashoffset: 0, duration: 0.1, stagger: 0.006 }, 0.01)
     .to("#jrLA", { opacity: 1, y: 0, duration: 0.08, ease: "power2.out" }, 0.08)
@@ -302,7 +307,7 @@
   /* ── seams: a stitched line runs across each chapter as it arrives ── */
   $$(".chapter, .visit").forEach(function (sec) {
     if (sec.id === "journey") return;
-    var sm = document.createElement("div"); sm.className = "seam"; sm.setAttribute("aria-hidden", "true"); sm.innerHTML = "<b></b>";
+    var sm = document.createElement("div"); sm.className = "seam"; sm.setAttribute("aria-hidden", "true"); sm.innerHTML = '<svg aria-hidden="true"><use href="#gz-div"/></svg>';
     sec.insertBefore(sm, sec.firstChild);
     gsap.fromTo(sm, { "--s": 0 }, { "--s": 1, ease: "none", scrollTrigger: { trigger: sec, start: "top 95%", end: "top 45%", scrub: true } });
   });
